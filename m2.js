@@ -235,7 +235,7 @@ else if (files.length === 1 && this.p.openArchive)
 pages = await this.p.openArchive(files[0]);
 if (!pages) {
 pages = files
-.filter((f) => f.type.startsWith('image/'))
+.filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|avif|bmp)$/i.test(f.name))
 .sort((a, b) => naturalCompare(a.name, b.name))
 .map((f) => ({ name: f.name, blob: async () => f }));
 }
