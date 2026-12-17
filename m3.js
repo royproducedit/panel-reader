@@ -127,7 +127,7 @@ const {kv}=__r('db.js');
 let proxyTpl = '';
 const setProxy = (t) => { proxyTpl = (t || '').trim(); };
 const viaProxy = (url) => (proxyTpl && proxyTpl.includes('{url}') ? proxyTpl.replace('{url}', encodeURIComponent(url)) : url);
-async function getJson(url, proxy = false) {
+async function getJson(url, proxy = true) {
 const r = await fetch(proxy ? viaProxy(url) : url);
 if (!r.ok) throw new Error('HTTP ' + r.status);
 return r.json();
