@@ -1,0 +1,13 @@
+{
+  "appId": "app.panelreader.reader",
+  "appName": "Panel Reader",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "always"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}
