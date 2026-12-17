@@ -219,7 +219,7 @@ const add = async () => {
 const url = urlIn.value.trim();
 if (!url) return;
 try {
-const repo = await fetchRepo(url);
+const sw = await __r('suwayomi-ext.js').addStore(url); if (sw) { toast(sw); urlIn.value = ''; return; } const repo = await fetchRepo(url);
 browseState.repos = [repo, ...browseState.repos.filter((r) => r.url !== repo.url)];
 const saved = await kv.get('repos', []);
 await kv.set('repos', [url, ...saved.filter((u) => u !== url)]);
@@ -230,7 +230,7 @@ drawRepos();
 body.append(
 h('p', { class: 'muted pad' }, 'Add a repo link to install extra sources. Only add repos you trust: a source decides what site this app contacts and what it shows.'),
 h('div', { class: 'pad-x add-row' }, urlIn, h('button', { class: 'btn', onclick: add }, 'Add')),
-repoBox);
+repoBox, __r('suwayomi-ext.js').panel(h, toast));
 if (!browseState.repos.length) {
 const saved = await kv.get('repos', []);
 browseState.repos = (await Promise.all(saved.map((u) => fetchRepo(u).catch(() => null)))).filter(Boolean);
