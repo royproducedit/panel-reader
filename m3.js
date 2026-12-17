@@ -257,14 +257,14 @@ return rows.map((r) => r.url).filter(Boolean);
 },
 };
 }
-const installed = new Map(); // id -> { def, source }
+let suwa = []; const installed = new Map(); // id -> { def, source }
 async function loadInstalled() {
 installed.clear();
 const defs = await kv.get('sources', {});
-for (const def of Object.values(defs)) installed.set(def.id, { def, source: makeJsonSource(def) });
+for (const def of Object.values(defs)) installed.set(def.id, { def, source: makeJsonSource(def) }); try { suwa = await __r('suwayomi.js').loadSuwayomi(); } catch { suwa = []; }
 }
-const allSources = () => [mangadex, ...[...installed.values()].map((v) => v.source)];
-const sourceById = (id) => (id === 'mangadex' ? mangadex : installed.get(id)?.source);
+const allSources = () => [mangadex, ...suwa, ...[...installed.values()].map((v) => v.source)];
+const sourceById = (id) => (id === 'mangadex' ? mangadex : suwa.find((s) => s.id === id) || installed.get(id)?.source);
 const installedDefs = () => [...installed.values()].map((v) => v.def);
 async function installSource(def) {
 if (!def.id || !def.name || !def.baseUrl) throw new Error('Source file needs id, name and baseUrl');
