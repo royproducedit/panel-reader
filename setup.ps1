@@ -7,7 +7,7 @@ if (-not (Test-Path $data)) {
 }
 $ui = Join-Path $data 'webUI'
 New-Item -ItemType Directory -Force -Path $ui | Out-Null
-$files = @('index.html','app.css','boot.js','m1.js','m2.js','m3.js','m4.js','m5.js','m6.js','sw.js','manifest.webmanifest','icon.svg')
+$files = @('index.html','app.css','boot.js','m1.js','m2.js','m3.js','m4.js','m5.js','m6.js','m7.js','sw.js','manifest.webmanifest','icon.svg')
 foreach ($f in $files) {
   Invoke-WebRequest -UseBasicParsing -Uri ($base + $f + '?t=' + (Get-Date).Ticks) -OutFile (Join-Path $ui $f)
   Write-Host ('Downloaded ' + $f)
